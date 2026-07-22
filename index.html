@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitGuide | Learn Git the Smart Way</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #111831;
+      --panel: #18213e;
+      --text: #f8fbff;
+      --muted: #9fb0d0;
+      --primary: #7c9cff;
+      --accent: #4be3c9;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(124, 156, 255, 0.25), transparent 25%),
+        radial-gradient(circle at top right, rgba(75, 227, 201, 0.2), transparent 26%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.78);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      padding: 72px 0 56px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.3rem);
+      line-height: 1.05;
+      margin: 0 0 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 650px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #89a4ff);
+      color: #0a1228;
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      border-color: var(--border);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .hero-card,
+    .panel,
+    .stat {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 24px;
+    }
+
+    .code-box {
+      background: #090e1d;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      font-family: Consolas, Monaco, monospace;
+      color: #dce6ff;
+      overflow-x: auto;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(75, 227, 201, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(75, 227, 201, 0.25);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .section {
+      padding: 24px 0 70px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin: 0 0 18px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 700px;
+    }
+
+    .feature-grid,
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .panel,
+    .stat {
+      padding: 22px;
+    }
+
+    .panel h3,
+    .stat h3 {
+      margin-top: 0;
+      font-size: 1.15rem;
+    }
+
+    .panel p,
+    .stat p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--primary);
+      color: #031126;
+      font-weight: 700;
+      border-radius: 50%;
+      margin-bottom: 12px;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 30px 20px 70px;
+    }
+
+    .cta .btn-primary {
+      margin-top: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .feature-grid,
+      .stats-grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">Git<span>Guide</span></div>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#learn">Learn</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <div class="badge">Version Control Made Easy</div>
+        <h1>Master Git with confidence.</h1>
+        <p>
+          Learn the essential Git commands, understand collaboration workflows, and become
+          productive in modern software development with clear step-by-step lessons.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#learn">Start Learning</a>
+          <a class="btn btn-secondary" href="#features">Explore Topics</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="code-box">
+          <div>$ git init</div>
+          <div>$ git add .</div>
+          <div>$ git commit -m "Add tutorial page"</div>
+          <div>$ git push origin main</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="features">
+      <h2 class="section-title">Why students love GitGuide</h2>
+      <p class="section-subtitle">
+        From the first commit to team collaboration, this tutorial website helps beginners
+        build real-world Git skills quickly.
+      </p>
+
+      <div class="feature-grid">
+        <article class="panel">
+          <h3>Beginner Friendly</h3>
+          <p>Simple explanations, practical examples, and clear command-by-command walkthroughs.</p>
+        </article>
+        <article class="panel">
+          <h3>Hands-on Practice</h3>
+          <p>Learn through mini exercises and real repository workflows used in professional teams.</p>
+        </article>
+        <article class="panel">
+          <h3>Career Ready</h3>
+          <p>Understand branching, pull requests, merges, and version control habits valued by employers.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section" id="learn">
+      <h2 class="section-title">Learn Git in 4 simple steps</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Setup</h3>
+          <p>Install Git and configure your name and email to start tracking changes.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Track</h3>
+          <p>Initialize repositories, add files, and commit your work with meaningful messages.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Branch</h3>
+          <p>Create branches to safely experiment with new features and fixes.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Collaborate</h3>
+          <p>Push, pull, merge, and resolve conflicts using the most common team workflows.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="roadmap">
+      <h2 class="section-title">What you'll build</h2>
+      <div class="stats-grid">
+        <article class="stat">
+          <h3>Git Basics</h3>
+          <p>Understand commit history, staging area, and working tree concepts.</p>
+        </article>
+        <article class="stat">
+          <h3>Branching</h3>
+          <p>Work confidently with feature branches and merge strategies.</p>
+        </article>
+        <article class="stat">
+          <h3>Team Workflow</h3>
+          <p>Use GitHub and pull requests to collaborate like a real developer team.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2 class="section-title">Ready to start your Git journey?</h2>
+      <p class="section-subtitle" style="margin: 0 auto 8px;">
+        Explore the commands, practice the workflow, and build strong version control habits.
+      </p>
+      <a class="btn btn-primary" href="#">Begin Tutorial</a>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 GitGuide • Learn Git with clarity and confidence.
+  </footer>
+</body>
+</html>
