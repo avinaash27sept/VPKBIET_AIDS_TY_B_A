@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git Commands | GitGuide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">Git<span>Guide</span></div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="commands.html">Commands</a></li>
+      </ul>
+      <button id="themeBtn" class="btn btn-outline">☀</button>
+    </nav>
+  </div>
+</header>
+
+<section class="container">
+  <h1 class="section-title">Git Commands Reference</h1>
+  <p class="section-subtitle">
+    Search, copy and learn the most frequently used Git commands.
+  </p>
+
+  <div class="search">
+    <input id="search" type="text" placeholder="🔍 Search Git commands...">
+  </div>
+
+  <div class="category">
+
+    <div class="command-item card">
+      <h2>🔧 Setup</h2>
+
+      <div class="code">
+        <button class="copy-btn">Copy</button>
+git config --global user.name "Your Name"
+      </div>
+      <p>Configure your Git username.</p>
+
+      <div class="code">
+        <button class="copy-btn">Copy</button>
+git config --global user.email "you@example.com"
+      </div>
+      <p>Configure your Git email.</p>
+
+      <div class="code">
+        <button class="copy-btn">Copy</button>
+git config --list
+      </div>
+      <p>View current Git configuration.</p>
+    </div>
+
+    <div class="command-item card">
+      <h2>📦 Repository</h2>
+
+      <div class="code">
+        <button class="copy-btn">Copy</button>
+git init
+      </div>
+      <p>Create a new repository.</p>
+
+      <div class="code">
+        <button class="copy-btn">Copy</button>
+git clone https://github.com/user/repo.git
+      </div>
+      <p>Clone an existing repository.</p>
+    </div>
+
+    <div class="command-item card">
+      <h2>✏️ Basic Commands</h2>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git status
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git add .
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git commit -m "Initial commit"
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git push origin main
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git pull origin main
+      </div>
+    </div>
+
+    <div class="command-item card">
+      <h2>🌿 Branching</h2>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git branch
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git checkout -b feature/login
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git merge feature/login
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git branch -d feature/login
+      </div>
+    </div>
+
+    <div class="command-item card">
+      <h2>🌐 Remote</h2>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git remote -v
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git fetch origin
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git push origin main
+      </div>
+    </div>
+
+    <div class="command-item card">
+      <h2>↩️ Undo</h2>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git restore file.txt
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git reset --soft HEAD~1
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git revert COMMIT_HASH
+      </div>
+    </div>
+
+    <div class="command-item card">
+      <h2>💾 Stash</h2>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git stash
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git stash pop
+      </div>
+    </div>
+
+    <div class="command-item card">
+      <h2>🏷️ Tags</h2>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git tag v1.0.0
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git push origin --tags
+      </div>
+    </div>
+
+    <div class="command-item card">
+      <h2>⚡ Advanced</h2>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git rebase main
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git cherry-pick HASH
+      </div>
+
+      <div class="code"><button class="copy-btn">Copy</button>
+git reflog
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<button id="topBtn">↑</button>
+
+<footer>
+  <p>© 2026 GitGuide • Built for VPKBIET AIDS TY B</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
