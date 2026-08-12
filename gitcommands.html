@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Commands Cheat Sheet</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #22c55e;
+      --accent2: #60a5fa;
+      --border: #374151;
+      --code-bg: #020817;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #111827);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #f8fafc;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(31, 41, 55, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      color: var(--accent2);
+    }
+
+    .command {
+      background: var(--code-bg);
+      color: #d1fae5;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: "Courier New", monospace;
+      font-size: 0.95rem;
+      margin: 10px 0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    p {
+      margin: 8px 0;
+      color: var(--text);
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Git Commands Cheat Sheet</h1>
+    <div class="subtitle">Essential Git commands for beginners and daily development</div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Setup & Initialization</h2>
+        <div class="command">git init</div>
+        <p>Initialize a new Git repository in the current folder.</p>
+
+        <div class="command">git clone &lt;repository-url&gt;</div>
+        <p>Download a copy of a remote repository to your local machine.</p>
+
+        <div class="command">git config --global user.name "Your Name"</div>
+        <p>Set your Git username globally.</p>
+
+        <div class="command">git config --global user.email "you@example.com"</div>
+        <p>Set your Git email globally.</p>
+      </div>
+
+      <div class="card">
+        <h2>Working with Files</h2>
+        <div class="command">git status</div>
+        <p>Check the status of modified, untracked, and staged files.</p>
+
+        <div class="command">git add &lt;file&gt;</div>
+        <p>Add a file to the staging area.</p>
+
+        <div class="command">git add .</div>
+        <p>Add all changed files in the project to staging.</p>
+
+        <div class="command">git restore &lt;file&gt;</div>
+        <p>Discard changes in a working file and restore it to the last commit.</p>
+      </div>
+
+      <div class="card">
+        <h2>Committing Changes</h2>
+        <div class="command">git commit -m "message"</div>
+        <p>Create a commit with a clear explanatory message.</p>
+
+        <div class="command">git commit --amend</div>
+        <p>Modify the most recent commit message or include additional changes.</p>
+
+        <div class="command">git log</div>
+        <p>View the commit history of the repository.</p>
+
+        <div class="command">git diff</div>
+        <p>Show differences between working tree and staging area.</p>
+      </div>
+
+      <div class="card">
+        <h2>Branching</h2>
+        <div class="command">git branch</div>
+        <p>List all branches in the repository.</p>
+
+        <div class="command">git checkout -b &lt;branch-name&gt;</div>
+        <p>Create and switch to a new branch.</p>
+
+        <div class="command">git switch &lt;branch-name&gt;</div>
+        <p>Switch to an existing branch.</p>
+
+        <div class="command">git merge &lt;branch-name&gt;</div>
+        <p>Merge another branch into the current branch.</p>
+      </div>
+
+      <div class="card">
+        <h2>Remote Repository</h2>
+        <div class="command">git remote -v</div>
+        <p>View the configured remote repositories.</p>
+
+        <div class="command">git remote add origin &lt;url&gt;</div>
+        <p>Add a remote repository named origin.</p>
+
+        <div class="command">git push -u origin &lt;branch-name&gt;</div>
+        <p>Push your branch to the remote repository and set tracking.</p>
+
+        <div class="command">git pull origin &lt;branch-name&gt;</div>
+        <p>Fetch and merge changes from the remote branch.</p>
+      </div>
+
+      <div class="card">
+        <h2>Sync & Update</h2>
+        <div class="command">git fetch</div>
+        <p>Download updates from the remote repository without merging them.</p>
+
+        <div class="command">git pull</div>
+        <p>Update your local branch with the latest remote changes.</p>
+
+        <div class="command">git stash</div>
+        <p>Temporarily save your changes without committing them.</p>
+
+        <div class="command">git stash pop</div>
+        <p>Restore the most recent stashed changes.</p>
+      </div>
+
+      <div class="card">
+        <h2>Undo & Recovery</h2>
+        <div class="command">git reset --hard HEAD</div>
+        <p>Discard all local changes and revert the working tree to the latest commit.</p>
+
+        <div class="command">git revert &lt;commit-id&gt;</div>
+        <p>Create a new commit that reverses the effects of a previous commit.</p>
+
+        <div class="command">git checkout -- &lt;file&gt;</div>
+        <p>Revert a file to its last committed state.</p>
+
+        <div class="command">git reflog</div>
+        <p>View recent actions to recover lost commits or branches.</p>
+      </div>
+
+      <div class="card">
+        <h2>Tags & Cleanup</h2>
+        <div class="command">git tag</div>
+        <p>List all tags in the repository.</p>
+
+        <div class="command">git tag v1.0.0</div>
+        <p>Create a lightweight tag named v1.0.0.</p>
+
+        <div class="command">git clean -fd</div>
+        <p>Remove untracked files and directories from the working directory.</p>
+
+        <div class="command">git rm &lt;file&gt;</div>
+        <p>Remove a file from the repository and stage the deletion.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p class="small">Tip: Use <strong>git status</strong> often to understand what is happening in your repository.</p>
+    </div>
+  </div>
+</body>
+</html>
+
